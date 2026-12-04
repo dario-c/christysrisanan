@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { z } from 'astro/zod';
+import type { credit } from '@/content.config.mjs';
+
+interface Props extends HTMLAttributes<'dl'> {
+    credits: z.infer<typeof credit>[];
+    columns?: number;
+}
+
+const { credits, columns, class: className, ...rest } = Astro.props;
+---
+
+<dl class:list={['credits t-meta', className]} {...rest}>
+    {credits.map((credit) => (
+        <div class="credit">
+            <dt class="c-muted">{credit.role}</dt>
+            {credit.names.map((name) => (
+                <dd>{name}</dd>
+            ))}
+        </div>
+    ))}
+</dl>
+
+<style define:vars={{ columns }}>
+    .credits {
+        columns: var(--columns, 2);
+        column-gap: 2rem;
+    }
+
+    .credits > div {
+        break-inside: avoid;
+    }
+
+    .credit {
+        break-inside: avoid; /* keep a role and its names together */
+        margin-block-end: 1rem;
+    }
+</style>

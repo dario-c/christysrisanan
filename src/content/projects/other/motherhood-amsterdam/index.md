@@ -1,0 +1,21 @@
+---
+title: Motherhood Amsterdam
+group: other
+order: 1
+year: 2026
+status: live
+tags: [Website, Concept and design, Community]
+images:
+    - src: ./families.jpg
+      alt: Parents and children sitting in a circle on the grass
+credits:
+    - role: Creative Director / Designer
+      names: [Christy Srisanan]
+    - role: Developer
+      names: [Dario Cavanillas]
+# links:
+#     - type: site
+#       url: https://
+---
+
+A website for a foundation that gets families sharing, swapping and playing outside. Yes, a website that tells you to log off.

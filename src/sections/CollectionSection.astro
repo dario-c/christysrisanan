@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import CreditList from '@/components/CreditList.astro';
+import Gallery from '@/components/Gallery.astro';
+
+const entries = await getCollection(
+    'selectedProjects',
+    ({ data }) => !data.draft,
+);
+
+const projects = await Promise.all(
+    entries
+        .sort((a, b) => a.data.order - b.data.order)
+        .map(async (project) => {
+            const { Content } = await render(project);
+            return { ...project, Content };
+        }),
+);
+
+const defaultLabels = {
+    watch: 'Watch more',
+    site: 'Visit site',
+    press: 'Read more',
+    other: 'Link',
+};
+---
+
+{projects.map((project) => (
+    <article class="project">
+        <div class="project-header">
+            <h3 class="t-title">{project.data.title}</h3>
+            <p class="tags t-meta c-muted">{project.data.tags.join(', ')}</p>
+        </div>
+
+        <div class="project-body">
+            <Gallery class="gallery" images={project.data.images} />
+            <div class="text">
+                <project.Content />
+                {project.data.links.length > 0 && (
+                    <ul class="links" role="list">
+                        {project.data.links.map(({ url, type }) => (
+                            <li>
+                                <a href={url} target="_blank" rel="noopener">
+                                    → {defaultLabels[type]}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </div>
+            <CreditList class="credits" credits={project.data.credits} />
+        </div>
+    </article>
+))}
+
+<style>
+    .project {
+        max-width: 1228px; /* TODO: set with global variable */
+        margin-block: var(--space-3xl);
+        margin-inline: auto;
+    }
+
+    .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: var(--space-l, 40px);
+    }
+
+    .project-body {
+        max-width: 1128px; /* TODO: set with global variable */
+        margin-inline: auto 0;
+
+        display: grid;
+        grid-auto-rows: auto;
+        grid-template-columns: 1fr 20% 20%;
+        gap: var(--space-l, 40px);
+    }
+
+    .project-body :global(.gallery) {
+        grid-column: 1 / -1;
+        background-color: antiquewhite; /* TODO: WIP */
+    }
+
+    .project-body :global(.credits) {
+        grid-column: 2/-1;
+    }
+
+    .links {
+        display: flex;
+        flex-direction: column;
+        margin-top: var(--space-l, 40px);
+    }
+
+    .text {
+        max-width: 27rem; /* 432px */
+    }
+</style>

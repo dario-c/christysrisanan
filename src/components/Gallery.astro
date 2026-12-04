@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+
+const { images } = Astro.props;
+---
+
+<div class="gallery">
+    <Image src={images[0].src} alt={images[0].alt} />
+</div>
