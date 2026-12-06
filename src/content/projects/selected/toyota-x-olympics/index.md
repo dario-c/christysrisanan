@@ -3,9 +3,15 @@ title: Toyota X Olympics
 group: selected
 order: 2
 tags: [Film series, WebGL, 3D, AI, Space]
-images:
-    - src: ./fencers.jpg
-      alt: Two Team USA fencers getting ready in a mirrored locker room
+media:
+    # - type: image
+    #   src: ./fencers.jpg
+    #   alt: Two Team USA fencers getting ready in a mirrored locker room
+    - type: video
+      id: 856875d4-1b10-40ee-8591-5cd237f1a809
+      previewStart: 3
+      alt: Astronaut looking down inside a lit helmet
+
 credits:
     - role: Executive Creative Director
       names: [Christy Srisanan]

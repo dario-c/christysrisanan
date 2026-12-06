@@ -3,8 +3,9 @@ title: Toyota Sit Ski
 group: selected
 order: 3
 tags: [Documentary series, Sport, Engineering, Adaptive design]
-images:
-    - src: ./andrew-kurka.jpg
+media:
+    - type: image
+      src: ./andrew-kurka.jpg
       alt: Andrew Kurka on his Toyota sit-ski in front of snowy mountains
 credits:
     - role: Executive Creative Director

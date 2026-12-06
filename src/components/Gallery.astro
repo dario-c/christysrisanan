@@ -1,9 +1,34 @@
 ---
 import { Image } from 'astro:assets';
+import VideoTile from '@/components/VideoTile.astro';
+import type { Media } from '@/content.config';
 
-const { images } = Astro.props;
+interface Props {
+    media: Media[];
+}
+
+const { media } = Astro.props;
 ---
 
 <div class="gallery">
-    <Image src={images[0].src} alt={images[0].alt} />
+    {media.map((item) => (
+        <div class="cell">
+            {item.type === 'image' ? (
+                <Image src={item.src} alt={item.alt} />
+            ) : (
+                <VideoTile {...item} />
+            )}
+        </div>
+    ))}
 </div>
+<style>
+    .gallery {
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-rows: auto auto;
+    }
+
+    .cell:first-child {
+        grid-row: 1 / -1;
+    }
+</style>

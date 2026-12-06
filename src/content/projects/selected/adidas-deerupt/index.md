@@ -3,13 +3,20 @@ title: "Adidas: Deerupt"
 group: selected
 order: 6
 tags: [WebGL, Film, Retail installation, Sneakers]
-images:
-    - src: ./portrait.jpg
+media:
+    - type: image
+      src: ./portrait.jpg
       alt: Woman looking down at the camera through a grid-patterned set
-    - src: ./set-wide.jpg
+    - type: image
+      src: ./set-wide.jpg
       alt: Figure lying across a geometric grid set seen from above
-    - src: ./robotic-camera.jpg
-      alt: Crew and a robotic camera arm on the grid-patterned set
+    # - type: image
+    #   src: ./robotic-camera.jpg
+    #   alt: Crew and a robotic camera arm on the grid-patterned set
+    - type: video
+      id: dba50b3d-6fc7-42f3-9283-ef97f2075a0b
+      preview: 52344ac6-01a4-4ec3-9ca6-30d16317c567
+      alt: Astronaut looking down inside a lit helmet
 credits:
     - role: Creative Director
       names: [Christy Srisanan]

@@ -3,12 +3,15 @@ title: "Ikea + Snøhetta: Stua"
 group: selected
 order: 7
 tags: [Web experience, Documentary, Installation, Architecture]
-images:
-    - src: ./stua-garden.jpg
+media:
+    - type: image
+      src: ./stua-garden.jpg
       alt: Round Stua backyard room glowing in a garden at dusk
-    - src: ./model.jpg
+    - type: image
+      src: ./model.jpg
       alt: Line drawing of the Stua room's round structure
-    - src: ./roof-detail.jpg
+    - type: image
+      src: ./roof-detail.jpg
       alt: Rendered detail of the Stua roof and skylight
 credits:
     - role: Creative Director

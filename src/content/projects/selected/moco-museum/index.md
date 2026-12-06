@@ -3,10 +3,12 @@ title: Moco Museum
 group: selected
 order: 4
 tags: [Film, NFT, Art & culture]
-images:
-    - src: ./tattoo-render.jpg
+media:
+    - type: image
+      src: ./tattoo-render.jpg
       alt: 3D-rendered figure with a floral tattoo on her arm
-    - src: ./tattoo-skin.jpg
+    - type: image
+      src: ./tattoo-skin.jpg
       alt: Gloved hand wiping a fresh tattoo on a shoulder
 credits:
     - role: General Manager

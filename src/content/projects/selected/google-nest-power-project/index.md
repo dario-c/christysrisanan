@@ -3,8 +3,9 @@ title: Google Nest Power Project
 group: selected
 order: 5
 tags: [Documentary series, Sport, Engineering, Adaptive design]
-images:
-    - src: ./microsite.jpg
+media:
+    - type: image
+      src: ./microsite.jpg
       alt: Nest Power Project microsite with the headline “Heat in the cold” over a map of the US
 credits:
     - role: Creative Director

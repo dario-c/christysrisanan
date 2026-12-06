@@ -5,8 +5,9 @@ order: 1
 year: 2026
 status: live
 tags: [Website, Concept and design, Community]
-images:
-    - src: ./families.jpg
+media:
+    - type: image
+      src: ./families.jpg
       alt: Parents and children sitting in a circle on the grass
 credits:
     - role: Creative Director / Designer

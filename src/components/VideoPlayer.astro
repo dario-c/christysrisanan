@@ -1,0 +1,214 @@
+---
+// One per page. Opened by <video-tile>; plays the full video over a dimmed page.
+---
+
+<video-player>
+    <dialog class="player js-dialog">
+        <video class="video js-video" controls playsinline />
+        <button type="button" class="close t-eyebrow js-close">
+            Close
+        </button>
+    </dialog>
+</video-player>
+
+<style>
+    .player {
+        --video-scale: 0.8;
+
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+        color: var(--color-text);
+    }
+
+    .player[open] {
+        display: grid;
+        place-items: center;
+    }
+
+    /* --video-scale of the viewport at 16:9; other shapes get bars */
+    .video {
+        aspect-ratio: 16 / 9;
+        width: min(
+            calc(var(--video-scale) * 100vw),
+            calc(var(--video-scale) * 100vh * 16 / 9)
+        );
+        height: auto;
+        object-fit: contain;
+    }
+
+    .close {
+        position: absolute;
+        top: var(--space-s);
+        right: var(--space-s);
+        padding: var(--space-xs);
+        border: 0;
+        background: none;
+        cursor: pointer;
+    }
+
+    :global(html:has(dialog[open])) {
+        overflow: hidden;
+    }
+
+    /* Tile and video differ in aspect ratio; crop both snapshots to the morphing box */
+    :global(::view-transition-old(video)),
+    :global(::view-transition-new(video)) {
+        height: 100%;
+        object-fit: cover;
+    }
+</style>
+
+<script>
+    import type { VideoOptions, VideoPlayerElement } from './VideoPlayer';
+
+    // Match .video's aspect-ratio in CSS
+    const VIDEO_ASPECT = 16 / 9;
+    const TRANSITION_NAME = 'video';
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Moves a shared view-transition-name from one element to the other across
+    // the DOM update, so only one element carries it in each snapshot.
+    async function morph(
+        $from: HTMLElement,
+        $to: HTMLElement,
+        update: () => void,
+    ) {
+        if (!document.startViewTransition || reducedMotion.matches) {
+            update();
+            return;
+        }
+        $from.style.viewTransitionName = TRANSITION_NAME;
+        const transition = document.startViewTransition(() => {
+            $from.style.viewTransitionName = '';
+            $to.style.viewTransitionName = TRANSITION_NAME;
+            update();
+        });
+        try {
+            await transition.finished;
+        } finally {
+            $to.style.viewTransitionName = '';
+        }
+    }
+
+    // Smallest size that covers the video box in device pixels, else the largest.
+    function pickSize(videos: VideoOptions['videos'], scale: number) {
+        const boxWidth =
+            Math.min(innerWidth, innerHeight * VIDEO_ASPECT) *
+            scale *
+            devicePixelRatio;
+        const fit = videos.find(
+            ([height]) => height * VIDEO_ASPECT >= boxWidth,
+        );
+        return (fit ?? videos.at(-1)!)[1];
+    }
+
+    class VideoPlayer extends HTMLElement implements VideoPlayerElement {
+        private $dialog!: HTMLDialogElement;
+        private $video!: HTMLVideoElement;
+        private $from: HTMLElement | null = null;
+        private isBusy = false;
+        private abort: AbortController | null = null;
+
+        connectedCallback() {
+            this.$dialog = this.querySelector('.js-dialog')!;
+            this.$video = this.querySelector('.js-video')!;
+
+            this.abort = new AbortController();
+            const { signal } = this.abort;
+
+            this.querySelector('.js-close')!.addEventListener(
+                'click',
+                () => this.close(),
+                { signal },
+            );
+            this.$dialog.addEventListener(
+                'click',
+                (event) => {
+                    if (event.target === this.$dialog) this.close();
+                },
+                { signal },
+            );
+            this.$dialog.addEventListener(
+                'cancel',
+                (event) => {
+                    event.preventDefault();
+                    this.close();
+                },
+                { signal },
+            );
+            // Runs however the dialog ends up closed, including when the
+            // browser skips `cancel`.
+            this.$dialog.addEventListener('close', () => this.onClosed(), {
+                signal,
+            });
+        }
+
+        disconnectedCallback() {
+            this.abort?.abort();
+            if (this.$from) this.onClosed();
+        }
+
+        // Call from a click handler, without awaiting first, so sound is allowed.
+        async open({ videos, title, poster, from: $from }: VideoOptions) {
+            if (this.isBusy || this.$dialog.open) return;
+            this.isBusy = true;
+            this.$from = $from;
+
+            this.$dialog.setAttribute('aria-label', title);
+            this.$video.poster = poster;
+            this.$video.src = pickSize(videos, this.videoScale());
+            this.$video.play().catch(() => {});
+            document.dispatchEvent(new Event('video-open'));
+
+            try {
+                await morph($from, this.$video, () => this.$dialog.showModal());
+            } finally {
+                this.isBusy = false;
+            }
+        }
+
+        // --video-scale from the CSS; readable while the dialog is still closed
+        private videoScale() {
+            return Number(
+                getComputedStyle(this.$dialog).getPropertyValue(
+                    '--video-scale',
+                ),
+            );
+        }
+
+        private async close() {
+            if (this.isBusy || !this.$dialog.open) return;
+            this.isBusy = true;
+
+            this.$video.pause();
+            try {
+                await morph(this.$video, this.$from!, () =>
+                    this.$dialog.close(),
+                );
+            } finally {
+                this.isBusy = false;
+            }
+        }
+
+        private onClosed() {
+            this.$video.pause();
+            if (this.$video.hasAttribute('src')) {
+                this.$video.removeAttribute('src');
+                this.$video.load();
+            }
+            document.dispatchEvent(new Event('video-close'));
+            this.$from?.focus({ preventScroll: true });
+            this.$from = null;
+        }
+    }
+
+    customElements.define('video-player', VideoPlayer);
+</script>

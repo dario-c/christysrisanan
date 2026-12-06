@@ -3,12 +3,19 @@ title: Google X NASA
 group: selected
 order: 1
 tags: [Film series, WebGL, 3D, AI, Space]
-images:
-    - src: ./astronaut.jpg
+media:
+    - type: video
+      id: 2d90eb71-5c09-4281-95a8-23a4cab70800
+      preview: 52344ac6-01a4-4ec3-9ca6-30d16317c567
       alt: Astronaut looking down inside a lit helmet
-    - src: ./moon-screen.jpg
+    # - type: image
+    #   src: ./astronaut.jpg
+    #   alt: Astronaut looking down inside a lit helmet
+    - type: image
+      src: ./moon-screen.jpg
       alt: Silhouette of a man in front of a giant screen showing the Moon
-    - src: ./kid.jpg
+    - type: image
+      src: ./kid.jpg
       alt: Child holding a small object in a sunlit field
 credits:
     - role: Executive Creative Director

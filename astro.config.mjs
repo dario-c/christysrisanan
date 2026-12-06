@@ -1,9 +1,28 @@
 // @ts-check
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
     site: "https://www.christysrisanan.com",
+
+    env: {
+        schema: {
+            BUNNY_HOST: envField.string({
+                context: "server",
+                access: "public",
+            }),
+            BUNNY_LIBRARY_ID: envField.string({
+                context: "server",
+                access: "public",
+            }),
+            BUNNY_STREAM_API_KEY: envField.string({
+                context: "server",
+                access: "secret",
+            }),
+        },
+        // Check the secret at startup too, not only when first used
+        validateSecrets: true,
+    },
 
     fonts: [
         {

@@ -5,8 +5,9 @@ order: 2
 year: 2026
 status: live
 tags: [Website, Concept and design, Community]
-images:
-    - src: ./play-session.jpg
+media:
+    - type: image
+      src: ./play-session.jpg
       alt: Toddler reaching for a red apple on a wooden wall shelf
 credits:
     - role: Creative Director / Designer

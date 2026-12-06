@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import type { z } from 'astro/zod';
-import type { credit } from '@/content.config.mjs';
+import type { credit } from '@/content.config';
 
 interface Props extends HTMLAttributes<'dl'> {
     credits: z.infer<typeof credit>[];

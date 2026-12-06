@@ -4,7 +4,7 @@ import CreditList from '@/components/CreditList.astro';
 import Gallery from '@/components/Gallery.astro';
 
 const entries = await getCollection(
-    'selectedProjects',
+    'selected',
     ({ data }) => !data.draft,
 );
 
@@ -33,7 +33,7 @@ const defaultLabels = {
         </div>
 
         <div class="project-body">
-            <Gallery class="gallery" images={project.data.images} />
+            <Gallery media={project.data.media} />
             <div class="text">
                 <project.Content />
                 {project.data.links.length > 0 && (

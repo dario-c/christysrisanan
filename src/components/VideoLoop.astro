@@ -1,0 +1,155 @@
+---
+import { bunny } from '@/lib/bunny';
+
+interface Props {
+    id: string;
+    start?: number; // seconds; default: beginning of the file
+    end?: number; // seconds; default: end of the file
+    class?: string;
+}
+
+const { id, start, end, class: className } = Astro.props;
+---
+
+<video-loop class={className} data-start={start} data-end={end}>
+    <video
+        class="js-video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        poster={bunny.poster(id)}
+        data-src={bunny.mp4(id, 360)}
+    ></video>
+</video-loop>
+
+<style>
+    video-loop {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+</style>
+
+<script>
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const $loops = new Set<VideoLoop>();
+    let isPlayerOpen = false;
+
+    const loader = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) (entry.target as VideoLoop).load();
+            }
+        },
+        { rootMargin: '200px' },
+    );
+
+    const viewer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            const $loop = entry.target as VideoLoop;
+            $loop.isVisible = entry.isIntersecting;
+            $loop.updatePlayState();
+        }
+    });
+
+    function updateAllPlayStates() {
+        for (const $loop of $loops) $loop.updatePlayState();
+    }
+
+    reducedMotion.addEventListener('change', () => {
+        for (const $loop of $loops) {
+            if ($loop.isVisible) $loop.load();
+            $loop.updatePlayState();
+        }
+    });
+
+    // Sent by <video-player>
+    document.addEventListener('video-open', () => {
+        isPlayerOpen = true;
+        updateAllPlayStates();
+    });
+    document.addEventListener('video-close', () => {
+        isPlayerOpen = false;
+        updateAllPlayStates();
+    });
+
+    class VideoLoop extends HTMLElement {
+        isVisible = false;
+
+        private $video!: HTMLVideoElement;
+        private start = 0;
+        private end: number | null = null;
+        private abort: AbortController | null = null;
+
+        connectedCallback() {
+            this.$video = this.querySelector('.js-video')!;
+
+            const { start, end } = this.dataset;
+            this.start = start === undefined ? 0 : Number(start);
+            this.end = end === undefined ? null : Number(end);
+
+            this.abort = new AbortController();
+            if (this.start > 0 || this.end !== null) {
+                this.$video.addEventListener(
+                    'timeupdate',
+                    () => this.keepInRange(),
+                    { signal: this.abort.signal },
+                );
+            }
+
+            $loops.add(this);
+            loader.observe(this);
+            viewer.observe(this);
+        }
+
+        disconnectedCallback() {
+            this.abort?.abort();
+            loader.unobserve(this);
+            viewer.unobserve(this);
+            $loops.delete(this);
+        }
+
+        load() {
+            if (reducedMotion.matches || this.$video.hasAttribute('src'))
+                return;
+            this.$video.src = this.$video.dataset.src!;
+            if (this.start > 0) this.$video.currentTime = this.start;
+            loader.unobserve(this);
+            this.updatePlayState();
+        }
+
+        updatePlayState() {
+            const shouldPlay =
+                this.isVisible &&
+                !isPlayerOpen &&
+                !reducedMotion.matches &&
+                this.$video.hasAttribute('src');
+
+            if (shouldPlay) {
+                // Rejected in e.g. iOS Low Power Mode; the poster stays up.
+                this.$video.play().catch(() => {});
+            } else {
+                this.$video.pause();
+            }
+        }
+
+        // `loop` restarts at 0, so this also catches the wrap past `start`.
+        private keepInRange() {
+            const time = this.$video.currentTime;
+            if (time < this.start || (this.end !== null && time >= this.end)) {
+                this.$video.currentTime = this.start;
+            }
+        }
+    }
+
+    customElements.define('video-loop', VideoLoop);
+</script>

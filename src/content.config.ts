@@ -1,7 +1,7 @@
 // Import the glob loader
 import { glob } from "astro/loaders";
 // Import utilities from `astro:content`
-import { defineCollection } from "astro:content";
+import { defineCollection, type SchemaContext } from "astro:content";
 // Import Zod
 import { z } from "astro/zod";
 
@@ -20,7 +20,36 @@ const links = z
     )
     .default([]);
 
-const selectedProjects = defineCollection({
+// An image or a Bunny video.
+export const media = (image: SchemaContext["image"]) =>
+    z.discriminatedUnion("type", [
+        z.object({
+            type: z.literal("image"),
+            src: image(),
+            alt: z.string(),
+        }),
+        z
+            .object({
+                type: z.literal("video"),
+                id: z.string(), // full film on Bunny
+                preview: z.string().optional(), // short loop on Bunny
+                previewStart: z.number().nonnegative().optional(), // seconds, when the film is the preview
+                alt: z.string(),
+            })
+            .refine(
+                (video) => !(video.preview && video.previewStart !== undefined),
+                {
+                    message:
+                        "Use either `preview` or `previewStart`, not both.",
+                    path: ["previewStart"],
+                },
+            ),
+    ]);
+
+export type Media = z.infer<ReturnType<typeof media>>;
+export type Video = Omit<Extract<Media, { type: "video" }>, "type">;
+
+const selected = defineCollection({
     loader: glob({
         pattern: "*/index.md",
         base: "./src/content/projects/selected",
@@ -30,17 +59,14 @@ const selectedProjects = defineCollection({
             title: z.string(),
             order: z.number(),
             tags: z.array(z.string()),
-            images: z
-                .array(z.object({ src: image(), alt: z.string() }))
-                .min(1)
-                .max(3),
+            media: z.array(media(image)).min(1).max(3),
             credits: z.array(credit),
             links,
             draft: z.boolean().default(false),
         }),
 });
 
-const otherProjects = defineCollection({
+const other = defineCollection({
     loader: glob({
         pattern: "*/index.md",
         base: "./src/content/projects/other",
@@ -52,9 +78,7 @@ const otherProjects = defineCollection({
             year: z.number(),
             status: z.enum(["live"]).optional(),
             tags: z.array(z.string()),
-            images: z
-                .array(z.object({ src: image(), alt: z.string() }))
-                .length(1), // exactly one
+            media: z.array(media(image)).length(1), // exactly one
             credits: z.array(credit),
             links,
             draft: z.boolean().default(false),
@@ -62,4 +86,4 @@ const otherProjects = defineCollection({
 });
 
 // Export a single `collections` object to register your collection(s)
-export const collections = { selectedProjects, otherProjects };
+export const collections = { selected, other };
