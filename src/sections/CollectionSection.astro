@@ -3,10 +3,7 @@ import { getCollection, render } from 'astro:content';
 import CreditList from '@/components/CreditList.astro';
 import Gallery from '@/components/Gallery.astro';
 
-const entries = await getCollection(
-    'selected',
-    ({ data }) => !data.draft,
-);
+const entries = await getCollection('selected', ({ data }) => !data.draft);
 
 const projects = await Promise.all(
     entries
@@ -79,7 +76,6 @@ const defaultLabels = {
 
     .project-body :global(.gallery) {
         grid-column: 1 / -1;
-        background-color: antiquewhite; /* TODO: WIP */
     }
 
     .project-body :global(.credits) {
