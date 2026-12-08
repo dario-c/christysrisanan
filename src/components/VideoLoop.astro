@@ -1,5 +1,5 @@
 ---
-import { bunny } from '@/lib/bunny';
+import { bunny, getPoster } from '@/lib/bunny';
 
 interface Props {
     id: string;
@@ -9,6 +9,7 @@ interface Props {
 }
 
 const { id, start, end, class: className } = Astro.props;
+const poster = await getPoster(id);
 ---
 
 <video-loop class={className} data-start={start} data-end={end}>
@@ -19,7 +20,7 @@ const { id, start, end, class: className } = Astro.props;
         playsinline
         preload="none"
         aria-hidden="true"
-        poster={bunny.poster(id)}
+        poster={poster}
         data-src={bunny.mp4(id, 360)}
     ></video>
 </video-loop>

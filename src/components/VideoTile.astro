@@ -1,5 +1,5 @@
 ---
-import { bunny, getMp4Sizes } from '@/lib/bunny';
+import { getMp4Sizes, getPoster } from '@/lib/bunny';
 import VideoLoop from '@/components/VideoLoop.astro';
 import type { Video } from '@/content.config';
 
@@ -11,14 +11,14 @@ interface Props extends Video {
 const PREVIEW_MAX_DURATION = 8;
 
 const { id, preview, previewStart = 0, alt, class: className } = Astro.props;
-const videos = await getMp4Sizes(id);
+const [videos, poster] = await Promise.all([getMp4Sizes(id), getPoster(id)]);
 ---
 
 <video-tile
     class={className}
     data-videos={JSON.stringify(videos)}
     data-title={alt}
-    data-poster={bunny.poster(id)}
+    data-poster={poster}
 >
     {/* TODO: create version w/o button */}
     <button type="button" class="js-play" aria-label={`Play film: ${alt}`}>
