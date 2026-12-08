@@ -4,9 +4,12 @@ group: selected
 order: 3
 tags: [Documentary series, Sport, Engineering, Adaptive design]
 media:
-    - type: image
-      src: ./andrew-kurka.jpg
-      alt: Andrew Kurka on his Toyota sit-ski in front of snowy mountains
+    - type: video
+      id: db1b8e08-d5fc-41bf-ae0a-56821cc37e83
+      alt: Toyota Sit Ski
+    # - type: image
+    #   src: ./andrew-kurka.jpg
+    #   alt: Andrew Kurka on his Toyota sit-ski in front of snowy mountains
 credits:
     - role: Executive Creative Director
       names: [Christy Srisanan]

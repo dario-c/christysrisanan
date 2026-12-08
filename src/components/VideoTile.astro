@@ -21,11 +21,7 @@ const videos = await getMp4Sizes(id);
     data-poster={bunny.poster(id)}
 >
     {/* TODO: create version w/o button */}
-    <button
-        type="button"
-        class="js-play"
-        aria-label={`Play film: ${alt}`}
-    >
+    <button type="button" class="js-play" aria-label={`Play film: ${alt}`}>
         {preview ? (
             <VideoLoop id={preview} />
         ) : (

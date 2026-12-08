@@ -33,7 +33,6 @@
         place-items: center;
     }
 
-    /* --video-scale of the viewport at 16:9; other shapes get bars */
     .video {
         aspect-ratio: 16 / 9;
         width: min(
@@ -42,6 +41,7 @@
         );
         height: auto;
         object-fit: contain;
+        background: #000;
     }
 
     .close {
@@ -59,6 +59,10 @@
     }
 
     /* Tile and video differ in aspect ratio; crop both snapshots to the morphing box */
+    :global(::view-transition-group(video)) {
+        overflow: clip;
+    }
+
     :global(::view-transition-old(video)),
     :global(::view-transition-new(video)) {
         height: 100%;
@@ -72,6 +76,7 @@
     // Match .video's aspect-ratio in CSS
     const VIDEO_ASPECT = 16 / 9;
     const TRANSITION_NAME = 'video';
+    const FADE_OUT_DURATION = 500;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
     // Moves a shared view-transition-name from one element to the other across
@@ -98,6 +103,26 @@
         }
     }
 
+    // A timer, not requestAnimationFrame, so it still finishes in a hidden tab.
+    function fadeOut($video: HTMLVideoElement, duration: number) {
+        const from = $video.volume;
+        const start = performance.now();
+
+        return new Promise<void>((resolve) => {
+            const timer = setInterval(() => {
+                const progress = Math.min(
+                    (performance.now() - start) / duration,
+                    1,
+                );
+                $video.volume = from * (1 - progress);
+                if (progress === 1) {
+                    clearInterval(timer);
+                    resolve();
+                }
+            }, 16);
+        });
+    }
+
     // Smallest size that covers the video box in device pixels, else the largest.
     function pickSize(videos: VideoOptions['videos'], scale: number) {
         const boxWidth =
@@ -115,6 +140,7 @@
         private $video!: HTMLVideoElement;
         private $from: HTMLElement | null = null;
         private isBusy = false;
+        private isFadingOut = false;
         private abort: AbortController | null = null;
 
         connectedCallback() {
@@ -187,26 +213,37 @@
         private async close() {
             if (this.isBusy || !this.$dialog.open) return;
             this.isBusy = true;
+            this.isFadingOut = true;
 
-            this.$video.pause();
+            const volume = this.$video.volume;
+            const fade = fadeOut(this.$video, FADE_OUT_DURATION);
             try {
                 await morph(this.$video, this.$from!, () =>
                     this.$dialog.close(),
                 );
             } finally {
+                await fade;
+                this.stop();
+                this.$video.volume = volume;
+                this.isFadingOut = false;
                 this.isBusy = false;
             }
         }
 
         private onClosed() {
+            // During a fade, close() stops the video once the sound is gone.
+            if (!this.isFadingOut) this.stop();
+            document.dispatchEvent(new Event('video-close'));
+            this.$from?.focus({ preventScroll: true });
+            this.$from = null;
+        }
+
+        private stop() {
             this.$video.pause();
             if (this.$video.hasAttribute('src')) {
                 this.$video.removeAttribute('src');
                 this.$video.load();
             }
-            document.dispatchEvent(new Event('video-close'));
-            this.$from?.focus({ preventScroll: true });
-            this.$from = null;
         }
     }
 

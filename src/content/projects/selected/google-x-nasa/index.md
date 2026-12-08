@@ -5,18 +5,28 @@ order: 1
 tags: [Film series, WebGL, 3D, AI, Space]
 media:
     - type: video
-      id: 2d90eb71-5c09-4281-95a8-23a4cab70800
-      preview: 52344ac6-01a4-4ec3-9ca6-30d16317c567
-      alt: Astronaut looking down inside a lit helmet
+      id: 9d48bc3c-8a24-4223-93ec-a13762c2a152
+      #   preview: 52344ac6-01a4-4ec3-9ca6-30d16317c567
+      alt: "Chapter 1: Mapping the Moon"
+    - type: video
+      id: d2454074-0c1c-44b5-8060-457051866b1d
+      alt: "Chapter 2: Forecasting Solar Flares"
+    - type: video
+      id: 96b300f5-e700-4e7f-a4ab-cd9f3de96909
+      alt: NASA FDL web fly-through
+    # - type: video
+    #   id: 580306fb-0a2d-4f16-8c07-5fbe03a36461
+    #   alt: SJC airport takeover
+
     # - type: image
     #   src: ./astronaut.jpg
     #   alt: Astronaut looking down inside a lit helmet
-    - type: image
-      src: ./moon-screen.jpg
-      alt: Silhouette of a man in front of a giant screen showing the Moon
-    - type: image
-      src: ./kid.jpg
-      alt: Child holding a small object in a sunlit field
+    # - type: image
+    #   src: ./moon-screen.jpg
+    #   alt: Silhouette of a man in front of a giant screen showing the Moon
+    # - type: image
+    #   src: ./kid.jpg
+    #   alt: Child holding a small object in a sunlit field
 credits:
     - role: Executive Creative Director
       names: [Christy Srisanan]
