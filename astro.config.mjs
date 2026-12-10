@@ -24,6 +24,23 @@ export default defineConfig({
         validateSecrets: true,
     },
 
+    vite: {
+        build: {
+            // Without browser targets, Lightning CSS 1.33.0 merges animation-timeline
+            // into the `animation` shorthand, which browsers reject.
+            // Vite's default targets; Astro sets "esnext" (none) instead.
+            // Remove once the fix is released:
+            // https://github.com/parcel-bundler/lightningcss/pull/1306
+            cssTarget: [
+                "chrome111",
+                "edge111",
+                "firefox114",
+                "safari16.4",
+                "ios16.4",
+            ],
+        },
+    },
+
     fonts: [
         {
             provider: fontProviders.local(),

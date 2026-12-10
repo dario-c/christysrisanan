@@ -19,6 +19,7 @@
         /* Font weights */
         --weight-light: 300;
         --weight-regular: 400;
+        --weight-bold: 700;
 
         /* Spacing scale. Small steps are fixed; large ones shrink on phones
        (same 375 → 1440 calculation). Round distances in the design to the
@@ -38,6 +39,9 @@
         --body-size: clamp(1rem, 0.956rem + 0.1878vw, 1.125rem);
         --body-leading: 1.4;
         --body-tracking: -0.015em;
+
+        /* 16px, leading and tracking from body */
+        --body-sm-size: 1rem;
 
         /* 10px / 115% / -1.5% */
         --meta-size: 0.625rem;
@@ -72,7 +76,7 @@
 
         /* Layout */
         --page-max: 90rem; /* 1440px artboard */
-        --page-gutter: clamp(1.25rem, 5vw, 4.5rem); /* TODO */
+        --page-gutter: clamp(2.25rem, 1.0616rem + 5.0704vw, 5.625rem);
     }
 }
 
@@ -218,6 +222,15 @@
         text-wrap: pretty;
     }
 
+    .t-body-sm {
+        font-family: var(--font-sans);
+        font-weight: var(--weight-light);
+        font-size: var(--body-sm-size);
+        line-height: var(--body-leading);
+        letter-spacing: var(--body-tracking);
+        text-wrap: pretty;
+    }
+
     /* Small secondary info: tags, credits, experience list */
     .t-meta {
         font-family: var(--font-mono);
@@ -236,6 +249,10 @@
         line-height: var(--eyebrow-leading);
         letter-spacing: var(--eyebrow-tracking);
         text-transform: uppercase;
+    }
+
+    .t-bold {
+        font-weight: var(--weight-bold);
     }
 }
 

@@ -1,0 +1,101 @@
+---
+import VideoLoop from '@/components/VideoLoop.astro';
+---
+
+<header class="hero container t-body-sm">
+    <hgroup>
+        <h1 class="t-bold">Christy Srisanan</h1>
+        <p>Freelance Creative Director / Maker</p>
+    </hgroup>
+    <p class="extra c-muted">Previously Executive Creative Director at Monks</p>
+
+    <p class="tagline t-display">
+        <span class="fads">Fads fade.</span> Taste stays. Creative direction for
+        whatever fades next.
+    </p>
+
+    <div class="video-wrap">
+        <VideoLoop id="d2454074-0c1c-44b5-8060-457051866b1d" end={8} />
+    </div>
+</header>
+
+<style>
+    .hero {
+        --hero-row-gap: 200px;
+
+        padding-block: var(--space-xl);
+        margin-bottom: 50svh;
+        min-height: 100svh;
+
+        display: grid;
+        grid-template-columns: auto 375px;
+        grid-template-rows: auto 1fr;
+        justify-content: space-between;
+        align-items: last baseline;
+        gap: var(--hero-row-gap) 20px;
+    }
+
+    .extra {
+        text-align: right;
+    }
+
+    .video-wrap {
+        aspect-ratio: 16 / 9;
+    }
+
+    .tagline {
+        max-width: 15ch;
+        position: sticky;
+        top: var(--space-3xl);
+        align-self: start;
+        /* Last baseline lines up with the bottom of the video */
+        text-box: trim-end cap alphabetic;
+    }
+
+    @supports (animation-timeline: scroll()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .fads {
+                display: inline-block;
+                animation: fade-out ease-in both;
+                animation-timeline: scroll();
+                animation-range: 0 50svh;
+            }
+
+            .tagline {
+                --recede-scale: 0.92;
+                /* Font is set to recede's final size, so the layout box (which sticky uses)
+                lines up with the video. recede starts scaled up to look full size. */
+                font-size: calc(var(--display-size) * var(--recede-scale));
+                transform-origin: left top;
+                animation: recede ease-in-out both;
+
+                /* Finish animation at var(--space-3xl) from top (when stickiness ends)*/
+                /* Start animation at the position of the tagline - not before
+                (ignores hgroup size which gives it a bit of leeway)*/
+                animation-timeline: view(
+                    block var(--space-3xl)
+                        calc(100% - var(--space-xl) - var(--hero-row-gap))
+                );
+                /* exit-crossing 0% is the moment sticky releases */
+                animation-range: entry-crossing 0% exit-crossing 0%;
+            }
+        }
+    }
+
+    @keyframes fade-out {
+        to {
+            opacity: 0;
+            filter: blur(12px);
+        }
+    }
+
+    @keyframes recede {
+        from {
+            scale: calc(1 / var(--recede-scale));
+        }
+        to {
+            scale: 1;
+            opacity: 0.5;
+        }
+    }
+</style>

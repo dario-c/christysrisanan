@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-// import Header from '../components/Header.astro';
 import { Font } from 'astro:assets';
 import VideoPlayer from '@/components/VideoPlayer.astro';
 
@@ -20,7 +19,6 @@ const { pageTitle } = Astro.props;
         <title>{pageTitle}</title>
     </head>
     <body>
-        <!-- <Header /> -->
         <slot />
         <VideoPlayer />
     </body>
