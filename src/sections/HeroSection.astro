@@ -55,6 +55,8 @@ const fadingText = 'Fads fade.';
     }
 
     .extra {
+        text-wrap: balance;
+
         @media screen and (width >= 768px) {
             text-align: right;
         }
@@ -64,7 +66,8 @@ const fadingText = 'Fads fade.';
         aspect-ratio: 16 / 9;
 
         @media screen and (width < 768px) {
-            margin-block: var(--space-l);
+            width: 66%;
+            justify-self: end;
         }
     }
 
@@ -74,7 +77,8 @@ const fadingText = 'Fads fade.';
         text-box: trim-end cap alphabetic;
 
         @media screen and (width < 768px) {
-            grid-row: 4;
+            align-self: center;
+            margin-block: var(--space-l);
         }
 
         @media screen and (width >= 768px) {
@@ -87,19 +91,17 @@ const fadingText = 'Fads fade.';
     @supports (animation-timeline: scroll()) {
         @media (prefers-reduced-motion: no-preference) {
             .fads {
-                /* Overlaps the projects' fade-in a little, so it isn't rushed */
-                --fade-end: 40svh;
+                white-space: pre;
+
+                --fade-end: 25svh;
                 /* How long each letter takes. Higher = more overlap between letters */
                 --fade-length: calc(var(--fade-end) * 0.55);
                 /* Spread the starts over what's left, so the last letter ends at --fade-end */
                 --fade-stagger: calc(
                     (var(--fade-end) - var(--fade-length)) / var(--last-index)
                 );
-                /* Inline-block letters would collapse the space and allow line breaks mid-word */
-                white-space: pre;
 
                 @media screen and (width >= 768px) {
-                    /* Gone before the projects start fading in */
                     --fade-end: 50svh;
                 }
             }
