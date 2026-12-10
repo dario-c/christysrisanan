@@ -1,5 +1,7 @@
 ---
 import VideoLoop from '@/components/VideoLoop.astro';
+
+const fadingText = 'Fads fade.';
 ---
 
 <header class="hero container t-body-sm">
@@ -10,8 +12,19 @@ import VideoLoop from '@/components/VideoLoop.astro';
     <p class="extra c-muted">Previously Executive Creative Director at Monks</p>
 
     <p class="tagline t-display">
-        <span class="fads">Fads fade.</span> Taste&nbsp;stays. Creative
-        direction for whatever fades next.
+        <span class="sr-only">{fadingText}</span>
+        <span
+            class="fads"
+            aria-hidden="true"
+            style={`--last-index: ${fadingText.length - 1}`}
+        >
+            {[...fadingText].map((char, i) => (
+                <span class="letter" style={`--i: ${i}`}>
+                    {char}
+                </span>
+            ))}
+        </span>{' '}
+        Taste&nbsp;stays. Creative direction for whatever fades next.
     </p>
 
     <div class="video-wrap">
@@ -74,14 +87,38 @@ import VideoLoop from '@/components/VideoLoop.astro';
     @supports (animation-timeline: scroll()) {
         @media (prefers-reduced-motion: no-preference) {
             .fads {
-                display: inline-block;
-                animation: fade-out ease-in both;
-                animation-timeline: scroll();
-                /* Gone before the projects start fading in */
-                animation-range: 0 20svh;
+                /* Overlaps the projects' fade-in a little, so it isn't rushed */
+                --fade-end: 40svh;
+                /* How long each letter takes. Higher = more overlap between letters */
+                --fade-length: calc(var(--fade-end) * 0.55);
+                /* Spread the starts over what's left, so the last letter ends at --fade-end */
+                --fade-stagger: calc(
+                    (var(--fade-end) - var(--fade-length)) / var(--last-index)
+                );
+                /* Inline-block letters would collapse the space and allow line breaks mid-word */
+                white-space: pre;
 
                 @media screen and (width >= 768px) {
-                    animation-range: 0 50svh;
+                    /* Gone before the projects start fading in */
+                    --fade-end: 50svh;
+                }
+            }
+
+            .letter {
+                --fade-start: calc(var(--i) * var(--fade-stagger));
+                display: inline-block;
+                animation: fade-up ease-in both;
+                animation-timeline: scroll();
+                animation-range: var(--fade-start)
+                    calc(var(--fade-start) + var(--fade-length));
+
+                /* Inline-block drops the font's kerning: restore it for "Fa" and "fa" */
+                &:nth-child(1) {
+                    margin-right: -0.035em;
+                }
+
+                &:nth-child(6) {
+                    margin-right: -0.03em;
                 }
             }
 
@@ -110,9 +147,10 @@ import VideoLoop from '@/components/VideoLoop.astro';
         }
     }
 
-    @keyframes fade-out {
+    @keyframes fade-up {
         to {
             opacity: 0;
+            translate: 0 -0.4em;
             filter: blur(12px);
         }
     }
