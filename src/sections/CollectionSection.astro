@@ -74,6 +74,11 @@ const defaultLabels = {
         justify-content: space-between;
         align-items: baseline;
         margin-bottom: var(--space-l, 40px);
+
+        @media screen and (width < 768px) {
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
     }
 
     .project-body {
@@ -82,8 +87,11 @@ const defaultLabels = {
 
         display: grid;
         grid-auto-rows: auto;
-        grid-template-columns: 1fr 20% 20%;
         gap: var(--space-l, 40px);
+
+        @media screen and (width >= 768px) {
+            grid-template-columns: 1fr 20% 20%;
+        }
     }
 
     .project-body :global(.gallery) {
@@ -91,7 +99,9 @@ const defaultLabels = {
     }
 
     .project-body :global(.credits) {
-        grid-column: 2/-1;
+        @media screen and (width >= 768px) {
+            grid-column: 2 / -1;
+        }
     }
 
     .links {
