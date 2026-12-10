@@ -19,7 +19,9 @@ const { pageTitle } = Astro.props;
         <title>{pageTitle}</title>
     </head>
     <body>
-        <slot />
+        <main>
+            <slot />
+        </main>
         <VideoPlayer />
     </body>
 </html>

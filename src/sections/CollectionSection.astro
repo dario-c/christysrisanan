@@ -22,37 +22,51 @@ const defaultLabels = {
 };
 ---
 
-{projects.map((project) => (
-    <article class="project container">
-        <div class="project-header">
-            <h3 class="t-title">{project.data.title}</h3>
-            <p class="tags t-meta c-muted">{project.data.tags.join(', ')}</p>
-        </div>
-
-        <div class="project-body">
-            <Gallery media={project.data.media} />
-            <div class="text">
-                <project.Content />
-                {project.data.links.length > 0 && (
-                    <ul class="links" role="list">
-                        {project.data.links.map(({ url, type }) => (
-                            <li>
-                                <a href={url} target="_blank" rel="noopener">
-                                    → {defaultLabels[type]}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
-                )}
+<section class="container">
+    <h2 class="heading t-eyebrow">Selected work</h2>
+    {projects.map((project) => (
+        <article class="project">
+            <div class="project-header">
+                <h3 class="t-title">{project.data.title}</h3>
+                <p class="tags t-meta c-muted">
+                    {project.data.tags.join(', ')}
+                </p>
             </div>
-            <CreditList class="credits" credits={project.data.credits} />
-        </div>
-    </article>
-))}
+
+            <div class="project-body">
+                <Gallery media={project.data.media} />
+                <div class="text">
+                    <project.Content />
+                    {project.data.links.length > 0 && (
+                        <ul class="links" role="list">
+                            {project.data.links.map(({ url, type }) => (
+                                <li>
+                                    <a
+                                        href={url}
+                                        target="_blank"
+                                        rel="noopener"
+                                        aria-label={`${defaultLabels[type]}: ${project.data.title}`}
+                                    >
+                                        → {defaultLabels[type]}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+                <CreditList class="credits" credits={project.data.credits} />
+            </div>
+        </article>
+    ))}
+</section>
 
 <style>
     .project {
         margin-block: var(--space-3xl);
+    }
+
+    .project:first-of-type {
+        margin-top: var(--space-xl);
     }
 
     .project-header {
@@ -92,6 +106,7 @@ const defaultLabels = {
 
     @supports (animation-timeline: scroll()) {
         @media (prefers-reduced-motion: no-preference) {
+            .heading,
             .project {
                 animation: fade-in linear both;
                 animation-timeline: view();
