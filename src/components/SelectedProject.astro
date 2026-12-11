@@ -1,0 +1,81 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { render, type CollectionEntry } from 'astro:content';
+import CreditList from '@/components/CreditList.astro';
+import Gallery from '@/components/Gallery.astro';
+import ProjectLinks from '@/components/ProjectLinks.astro';
+
+interface Props extends HTMLAttributes<'article'> {
+    project: CollectionEntry<'selected'>;
+}
+
+const { project, class: className, ...rest } = Astro.props;
+const { Content } = await render(project);
+---
+
+<article class:list={['project', className]} {...rest}>
+    <div class="project-header">
+        <h3 class="t-title">{project.data.title}</h3>
+        <p class="tags t-meta c-muted">
+            {project.data.tags.join(', ')}
+        </p>
+    </div>
+
+    <div class="project-body">
+        <Gallery class="gallery" media={project.data.media} />
+        <div class="text">
+            <Content />
+            <ProjectLinks
+                class="links"
+                links={project.data.links}
+                projectTitle={project.data.title}
+            />
+        </div>
+        <CreditList class="credits" credits={project.data.credits} />
+    </div>
+</article>
+
+<style>
+    .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: var(--space-l, 40px);
+
+        @media screen and (width < 768px) {
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+    }
+
+    .project-body {
+        max-width: 1128px;
+        margin-inline: auto 0;
+
+        display: grid;
+        grid-auto-rows: auto;
+        gap: var(--space-l, 40px);
+
+        @media screen and (width >= 768px) {
+            grid-template-columns: 1fr 20% 20%;
+        }
+    }
+
+    .gallery {
+        grid-column: 1 / -1;
+    }
+
+    .credits {
+        @media screen and (width >= 768px) {
+            grid-column: 2 / -1;
+        }
+    }
+
+    .links {
+        margin-top: var(--space-l, 40px);
+    }
+
+    .text {
+        max-width: 27rem; /* 432px */
+    }
+</style>

@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props extends HTMLAttributes<'ul'> {
+    links: CollectionEntry<'selected' | 'other'>['data']['links'];
+    projectTitle: string;
+}
+
+const { links, projectTitle, class: className, ...rest } = Astro.props;
+
+const labels = {
+    watch: 'Watch more',
+    site: 'Visit site',
+    press: 'Read more',
+    other: 'Link',
+};
+---
+
+{links.length > 0 && (
+    <ul class:list={['links', className]} role="list" {...rest}>
+        {links.map(({ url, type }) => (
+            <li>
+                <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${labels[type]}: ${projectTitle}`}
+                >
+                    → {labels[type]}
+                </a>
+            </li>
+        ))}
+    </ul>
+)}
+
+<style>
+    .links {
+        display: flex;
+        flex-direction: column;
+    }
+</style>

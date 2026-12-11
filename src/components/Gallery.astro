@@ -1,15 +1,16 @@
 ---
+import type { HTMLAttributes } from 'astro/types';
 import { Image } from 'astro:assets';
 import VideoTile from '@/components/VideoTile.astro';
 import type { Media } from '@/content.config';
 
-interface Props {
+interface Props extends HTMLAttributes<'div'> {
     media: Media[];
 }
 
-const { media } = Astro.props;
+const { media, class: className, ...rest } = Astro.props;
 
-// Matches .project-body's max-width in CollectionSection
+// Matches .project-body's max-width in SelectedProject
 const MAX_WIDTH = 1128;
 
 // Share of the gallery's width each tile takes, by item count
@@ -28,7 +29,7 @@ const sizesFor = (index: number) => {
 };
 ---
 
-<div class="gallery">
+<div class:list={['gallery', className]} {...rest}>
     {media.map((item, index) => (
         <div class="cell">
             {item.type === 'image' ? (
