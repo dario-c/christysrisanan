@@ -79,6 +79,16 @@
         --project-max: 70.5rem; /* 1128px, project body. SelectedProject.astro PROJECT_MAX mirrors it */
         /* 20 → 90px   utopia.fyi/clamp/calculator?a=375,1440,20—90 */
         --page-gutter: clamp(1.25rem, -0.2905rem + 6.5728vw, 5.625rem);
+
+        /* Project body: text | aside. Aside is 50% at --project-max.
+           23rem: min width, two ~168px credit columns + gap.
+           0.356: extra shrink on top of the 50%, so it hits 23rem at 1024px */
+        --project-columns: 1fr
+            max(23rem, 50% - (var(--project-max) - 100%) * 0.356);
+        /* Gap between text and aside. 48 → 128px   utopia.fyi/clamp/calculator?a=768,1440,48—128
+           Keep it ≤ 132px at 1440: that's the room left next to the 27rem
+           text (1128 - 564 - 432). A bigger gap squeezes the text */
+        --project-column-gap: clamp(3rem, -2.7143rem + 11.9048vw, 8rem);
     }
 }
 

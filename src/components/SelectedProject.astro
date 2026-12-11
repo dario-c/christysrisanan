@@ -54,7 +54,8 @@ const PROJECT_MAX = 1128;
         gap: var(--space-l);
 
         @media screen and (width >= 768px) {
-            grid-template-columns: 1fr 50%;
+            grid-template-columns: var(--project-columns);
+            column-gap: var(--project-column-gap);
         }
     }
 
