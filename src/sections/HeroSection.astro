@@ -44,7 +44,7 @@ const fadingText = 'Fads fade.';
 
         @media screen and (width >= 768px) {
             --hero-row-gap: 200px;
-            margin-bottom: 50svh;
+            margin-bottom: 30svh;
 
             grid-template-columns: auto minmax(200px, 375px);
             grid-template-rows: auto 1fr;
@@ -90,29 +90,39 @@ const fadingText = 'Fads fade.';
 
     @supports (animation-timeline: scroll()) {
         @media (prefers-reduced-motion: no-preference) {
+            .hero {
+                /* Scroll distance at which "Fads fade." is gone */
+                --fads-fade-end: 35svh;
+
+                animation: hero-fade-out linear both;
+                animation-timeline: view();
+                /* Starts once "Fads fade." is gone, and reaches 0 just as the video
+                leaves the top of the screen */
+                animation-range: exit var(--fads-fade-end) exit
+                    calc(100% - var(--space-xl));
+            }
+
             .fads {
                 white-space: pre;
 
-                --fade-end: 25svh;
                 /* How long each letter takes. Higher = more overlap between letters */
-                --fade-length: calc(var(--fade-end) * 0.55);
-                /* Spread the starts over what's left, so the last letter ends at --fade-end */
-                --fade-stagger: calc(
-                    (var(--fade-end) - var(--fade-length)) / var(--last-index)
+                --letter-fade-length: calc(var(--fads-fade-end) * 0.55);
+                /* Spread the starts over what's left, so the last letter ends at --fads-fade-end */
+                --letter-fade-stagger: calc(
+                    (var(--fads-fade-end) - var(--letter-fade-length)) /
+                        var(--last-index)
                 );
-
-                @media screen and (width >= 768px) {
-                    --fade-end: 50svh;
-                }
             }
 
             .letter {
-                --fade-start: calc(var(--i) * var(--fade-stagger));
+                --letter-fade-start: calc(
+                    var(--i) * var(--letter-fade-stagger)
+                );
                 display: inline-block;
-                animation: fade-up ease-in both;
+                animation: letter-fade-up ease-in both;
                 animation-timeline: scroll();
-                animation-range: var(--fade-start)
-                    calc(var(--fade-start) + var(--fade-length));
+                animation-range: var(--letter-fade-start)
+                    calc(var(--letter-fade-start) + var(--letter-fade-length));
 
                 /* Inline-block drops the font's kerning: restore it for "Fa" and "fa" */
                 &:nth-child(1) {
@@ -127,13 +137,13 @@ const fadingText = 'Fads fade.';
             .tagline {
                 @media screen and (width >= 768px) {
                     --recede-scale: 0.92;
-                    /* Font is set to recede's final size, so the layout box (which sticky uses)
-                    lines up with the video. recede starts scaled up to look full size. */
+                    /* Font is set to tagline-recede's final size, so the layout box (which sticky uses)
+                    lines up with the video. tagline-recede starts scaled up to look full size. */
                     font-size: calc(var(--display-size) * var(--recede-scale));
-                    /* Leave room for recede's scaled-up start */
+                    /* Leave room for tagline-recede's scaled-up start */
                     max-width: min(15ch, 100% * var(--recede-scale));
                     transform-origin: left top;
-                    animation: recede ease-in-out both;
+                    animation: tagline-recede ease-in-out both;
 
                     /* Finish animation at var(--space-3xl) from top (when stickiness ends)*/
                     /* Start animation at the position of the tagline - not before
@@ -149,7 +159,13 @@ const fadingText = 'Fads fade.';
         }
     }
 
-    @keyframes fade-up {
+    @keyframes hero-fade-out {
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes letter-fade-up {
         to {
             opacity: 0;
             translate: 0 -0.4em;
@@ -157,13 +173,13 @@ const fadingText = 'Fads fade.';
         }
     }
 
-    @keyframes recede {
+    @keyframes tagline-recede {
         from {
             scale: calc(1 / var(--recede-scale));
         }
         to {
             scale: 1;
-            opacity: 0.5;
+            opacity: 0.75;
         }
     }
 </style>
