@@ -38,5 +38,9 @@ const labels = {
     .links {
         display: flex;
         flex-direction: column;
+
+        @media screen and (width < 768px) {
+            gap: var(--space-s);
+        }
     }
 </style>

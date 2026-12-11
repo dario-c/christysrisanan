@@ -16,9 +16,7 @@ const { Content } = await render(project);
 <article class:list={['project', className]} {...rest}>
     <div class="project-header">
         <h3 class="t-title">{project.data.title}</h3>
-        <p class="tags t-meta c-muted">
-            {project.data.tags.join(', ')}
-        </p>
+        <p class="tags t-meta c-muted">{project.data.tags.join(', ')}</p>
     </div>
 
     <div class="project-body">
@@ -68,6 +66,10 @@ const { Content } = await render(project);
     .credits {
         @media screen and (width >= 768px) {
             grid-column: 2 / -1;
+        }
+
+        @media screen and (width < 768px) {
+            grid-row: 2;
         }
     }
 
