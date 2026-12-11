@@ -14,7 +14,7 @@ credits:
       names: [Jose Sebastian]
     - role: Integrated Digital Producer
       names: [Iliana Papazoglou]
-    - role: Senior Video/Motion Producer
+    - role: Senior Video / Motion Producer
       names: [Jelani Thompson]
 # links:
 #     - type: watch

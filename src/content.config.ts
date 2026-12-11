@@ -6,7 +6,9 @@ import { defineCollection, type SchemaContext } from "astro:content";
 import { z } from "astro/zod";
 
 export const credit = z.object({
-    role: z.string(),
+    role: z
+        .union([z.string(), z.array(z.string()).min(1)])
+        .transform((role) => [role].flat()),
     names: z.array(z.string()).min(1),
 });
 

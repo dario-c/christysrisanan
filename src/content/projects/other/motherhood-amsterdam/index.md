@@ -10,13 +10,13 @@ media:
       src: ./families.jpg
       alt: Parents and children sitting in a circle on the grass
 credits:
-    - role: Creative Director / Designer
+    - role: [Creative Director, Designer]
       names: [Christy Srisanan]
     - role: Developer
-      names: [Dario Cavanillas]
-# links:
-#     - type: site
-#       url: https://
+      names: [Drysoda Studio]
+links:
+    - type: site
+      url: https://motherhood.amsterdam
 ---
 
 A website for a foundation that gets families sharing, swapping and playing outside. Yes, a website that tells you to log off.

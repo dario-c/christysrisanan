@@ -10,13 +10,13 @@ media:
       src: ./play-session.jpg
       alt: Toddler reaching for a red apple on a wooden wall shelf
 credits:
-    - role: Creative Director / Designer
+    - role: [Creative Director, Designer]
       names: [Christy Srisanan]
     - role: Developer
-      names: [Dario Cavanillas]
-# links:
-#     - type: site
-#       url: https://
+      names: [Drysoda Studio]
+links:
+    - type: site
+      url: https://themallowgarden.com/
 ---
 
 A website for baby and toddler play sessions in Amsterdam, as calm as the sessions themselves.

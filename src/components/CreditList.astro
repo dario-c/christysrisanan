@@ -14,7 +14,11 @@ const { credits, columns, class: className, ...rest } = Astro.props;
 <dl class:list={['credits t-meta', className]} {...rest}>
     {credits.map((credit) => (
         <div class="credit">
-            <dt class="c-muted">{credit.role}</dt>
+            <dt class="c-muted">
+                {credit.role.map((part) => (
+                    <span class="role-part">{part}</span>
+                ))}
+            </dt>
             {credit.names.map((name) => (
                 <dd>{name}</dd>
             ))}
@@ -31,6 +35,11 @@ const { credits, columns, class: className, ...rest } = Astro.props;
         .credit {
             break-inside: avoid; /* keep a role and its names in the same column */
             margin-block-end: 1rem;
+        }
+
+        /* "Creative Director / Designer" goes on two lines */
+        .role-part {
+            display: block;
         }
     }
 
@@ -49,6 +58,11 @@ const { credits, columns, class: className, ...rest } = Astro.props;
             dt {
                 font-size: 0.75em;
             }
+        }
+
+        /* Inline here, so put the slash back between the parts */
+        .role-part + .role-part::before {
+            content: ' / ';
         }
     }
 </style>

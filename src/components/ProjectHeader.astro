@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+    title: string;
+    tags: string[];
+}
+
+const { title, tags, class: className, ...rest } = Astro.props;
+---
+
+<div class:list={['project-header', className]} {...rest}>
+    <h3 class="t-title">{title}</h3>
+    <p class="tags t-meta c-muted">{tags.join(', ')}</p>
+</div>
+
+<style>
+    .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: var(--space-l);
+
+        @media screen and (width < 768px) {
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+    }
+</style>

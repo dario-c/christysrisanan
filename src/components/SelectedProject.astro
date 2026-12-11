@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { render, type CollectionEntry } from 'astro:content';
 import CreditList from '@/components/CreditList.astro';
 import Gallery from '@/components/Gallery.astro';
+import ProjectHeader from '@/components/ProjectHeader.astro';
 import ProjectLinks from '@/components/ProjectLinks.astro';
 
 interface Props extends HTMLAttributes<'article'> {
@@ -11,16 +12,26 @@ interface Props extends HTMLAttributes<'article'> {
 
 const { project, class: className, ...rest } = Astro.props;
 const { Content } = await render(project);
+
+// Mirrors --project-max in global.css (CSS vars aren't readable in `sizes`)
+const PROJECT_MAX = 1128;
 ---
 
 <article class:list={['project', className]} {...rest}>
-    <div class="project-header">
-        <h3 class="t-title">{project.data.title}</h3>
-        <p class="tags t-meta c-muted">{project.data.tags.join(', ')}</p>
-    </div>
+    <ProjectHeader
+        title={project.data.title}
+        tags={project.data.tags}
+    />
 
     <div class="project-body">
-        <Gallery class="gallery" media={project.data.media} />
+        <Gallery
+            class="gallery"
+            media={project.data.media}
+            widths={[
+                { query: `(min-width: ${PROJECT_MAX}px)`, width: `${PROJECT_MAX}px` },
+                { width: '100vw' },
+            ]}
+        />
         <div class="text">
             <Content />
             <ProjectLinks
@@ -34,33 +45,22 @@ const { Content } = await render(project);
 </article>
 
 <style>
-    .project-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: var(--space-l, 40px);
-
-        @media screen and (width < 768px) {
-            flex-direction: column;
-            gap: var(--space-xs);
-        }
-    }
-
     .project-body {
-        max-width: 1128px;
+        max-width: var(--project-max);
         margin-inline: auto 0;
 
         display: grid;
         grid-auto-rows: auto;
-        gap: var(--space-l, 40px);
+        gap: var(--space-l);
 
         @media screen and (width >= 768px) {
-            grid-template-columns: 1fr 20% 20%;
+            grid-template-columns: 1fr 50%;
         }
     }
 
     .gallery {
         grid-column: 1 / -1;
+        aspect-ratio: 12 / 5;
     }
 
     .credits {
@@ -74,7 +74,7 @@ const { Content } = await render(project);
     }
 
     .links {
-        margin-top: var(--space-l, 40px);
+        margin-top: var(--space-l);
     }
 
     .text {

@@ -4,14 +4,17 @@ import { Image } from 'astro:assets';
 import VideoTile from '@/components/VideoTile.astro';
 import type { Media } from '@/content.config';
 
-interface Props extends HTMLAttributes<'div'> {
-    media: Media[];
+interface GalleryWidth {
+    query?: string; // Media condition, e.g. '(min-width: 768px)'. Omit on the last (default) entry
+    width: string; // The whole gallery's width under that condition, e.g. '400px'
 }
 
-const { media, class: className, ...rest } = Astro.props;
+interface Props extends HTMLAttributes<'div'> {
+    media: Media[];
+    widths: GalleryWidth[];
+}
 
-// Matches .project-body's max-width in SelectedProject
-const MAX_WIDTH = 1128;
+const { media, widths, class: className, ...rest } = Astro.props;
 
 // Share of the gallery's width each tile takes, by item count
 const FRACTIONS: Record<number, number[]> = {
@@ -22,10 +25,13 @@ const FRACTIONS: Record<number, number[]> = {
 
 const sizesFor = (index: number) => {
     const fraction = FRACTIONS[media.length][index];
-    const max = Math.round(MAX_WIDTH * fraction);
-    const vw = Math.round(100 * fraction);
-    // Auto: modern browsers choose. Fallback with MAX_WIDTH for older browsers
-    return `auto, (min-width: ${MAX_WIDTH}px) ${max}px, ${vw}vw`;
+    const entries = widths.map(({ query, width }) => {
+        const tile =
+            fraction === 1 ? width : `calc(${width} * ${fraction.toFixed(4)})`;
+        return query ? `${query} ${tile}` : tile;
+    });
+    // Auto: modern browsers choose. Fallback with `widths` for older browsers
+    return ['auto', ...entries].join(', ');
 };
 ---
 
@@ -52,7 +58,6 @@ const sizesFor = (index: number) => {
         display: grid;
         grid-template-columns: 2fr 1fr;
         grid-template-rows: 1fr 1fr;
-        aspect-ratio: 12 / 5;
     }
 
     .cell {
