@@ -23,8 +23,8 @@ credits:
       names: [Andrew Kurka]
     - role: Project Test Skier & Advisor
       names: [Chris Devlin-Young]
-    - role: TRD Engineering Lead
-      names: [Trish (Toyota Racing Development USA engineer & ski racer)]
+    # - role: TRD Engineering Lead
+    #   names: [Trish (Toyota Racing Development USA engineer & ski racer)]
 links:
     - type: watch
       url: https://vimeo.com/...

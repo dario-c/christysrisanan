@@ -23,17 +23,33 @@ const { credits, columns, class: className, ...rest } = Astro.props;
 </dl>
 
 <style define:vars={{ columns }}>
-    .credits {
-        columns: var(--columns, 2);
-        column-gap: 2rem;
+    @media screen and (width >= 768px) {
+        .credits {
+            columns: var(--columns, 2);
+            column-gap: 2rem;
+        }
+        .credit {
+            break-inside: avoid; /* keep a role and its names in the same column */
+            margin-block-end: 1rem;
+        }
     }
 
-    .credits > div {
-        break-inside: avoid;
-    }
+    @media screen and (width < 768px) {
+        .credits {
+            opacity: 0.5;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: baseline;
+            gap: 0 1ch;
+        }
 
-    .credit {
-        break-inside: avoid; /* keep a role and its names together */
-        margin-block-end: 1rem;
+        .credit {
+            display: contents; /* roles and names become the flex items */
+
+            dt {
+                font-size: 0.75em;
+            }
+        }
     }
 </style>
