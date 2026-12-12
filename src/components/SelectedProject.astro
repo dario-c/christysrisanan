@@ -13,7 +13,7 @@ interface Props extends HTMLAttributes<'article'> {
 const { project, class: className, ...rest } = Astro.props;
 const { Content } = await render(project);
 
-// Mirrors --project-max in global.css (CSS vars aren't readable in `sizes`)
+// Mirrors --split-max in global.css (CSS vars aren't readable in `sizes`)
 const PROJECT_MAX = 1128;
 ---
 
@@ -23,7 +23,7 @@ const PROJECT_MAX = 1128;
         tags={project.data.tags}
     />
 
-    <div class="project-body">
+    <div class="l-split">
         <Gallery
             class="gallery"
             media={project.data.media}
@@ -45,20 +45,6 @@ const PROJECT_MAX = 1128;
 </article>
 
 <style>
-    .project-body {
-        max-width: var(--project-max);
-        margin-inline: auto 0;
-
-        display: grid;
-        grid-auto-rows: auto;
-        gap: var(--space-l);
-
-        @media screen and (width >= 768px) {
-            grid-template-columns: var(--project-columns);
-            column-gap: var(--project-column-gap);
-        }
-    }
-
     .gallery {
         grid-column: 1 / -1;
         aspect-ratio: 12 / 5;

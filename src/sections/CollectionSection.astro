@@ -18,7 +18,7 @@ const entries = await getCollection(type, ({ data }) => !data.draft);
 const projects = entries.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section class="container">
+<section class="l-container">
     <h2 class="heading t-eyebrow">{headings[type]}</h2>
 
     {projects.map((project) =>

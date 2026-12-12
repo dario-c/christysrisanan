@@ -87,5 +87,27 @@ const other = defineCollection({
         }),
 });
 
+// A single entry: prose in the body, CV list in the frontmatter
+const about = defineCollection({
+    loader: glob({
+        pattern: "about.md",
+        base: "./src/content",
+    }),
+    schema: z.object({
+        cv: z.array(
+            z.object({
+                heading: z.string(),
+                entries: z.array(
+                    z.object({
+                        role: z.string(),
+                        org: z.string(),
+                        years: z.coerce.string(), // an unquoted `2010` is parsed as a number
+                    }),
+                ),
+            }),
+        ),
+    }),
+});
+
 // Export a single `collections` object to register your collection(s)
-export const collections = { selected, other };
+export const collections = { selected, other, about };

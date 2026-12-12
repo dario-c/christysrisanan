@@ -17,7 +17,7 @@ const { Content } = await render(project);
 <article class:list={['project', className]} {...rest}>
     <ProjectHeader title={project.data.title} tags={project.data.tags} />
 
-    <div class="project-body">
+    <div class="l-split">
         <div class="text">
             <Content />
             <ProjectLinks
@@ -45,20 +45,6 @@ const { Content } = await render(project);
 </article>
 
 <style>
-    .project-body {
-        max-width: var(--project-max);
-        margin-inline: auto 0;
-
-        display: grid;
-        grid-auto-rows: auto;
-        gap: var(--space-l);
-
-        @media screen and (width >= 768px) {
-            grid-template-columns: var(--project-columns);
-            column-gap: var(--project-column-gap);
-        }
-    }
-
     .credits {
         @media screen and (width < 768px) {
             grid-row: 2;

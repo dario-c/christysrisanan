@@ -1,0 +1,122 @@
+---
+import { getEntry, render } from 'astro:content';
+
+const about = await getEntry('about', 'about');
+if (!about) throw new Error('Missing src/content/about.md');
+
+const { Content } = await render(about);
+const { cv } = about.data;
+---
+
+<section class="about l-container">
+    <h2 class="heading t-display">hello.</h2>
+
+    <div class="l-split about-body">
+        <div class="text">
+            <Content />
+        </div>
+
+        <div class="cv t-meta">
+            {cv.map((group) => (
+                <section>
+                    <h3 class="cv-title">{group.heading}</h3>
+                    <ul class="cv-items" role="list">
+                        {group.entries.map(({ role, org, years }) => (
+                            <li>
+                                <span class="role">{role}</span>
+                                <span class="c-muted">
+                                    <span class="org">{org}</span>
+                                    <span class="years">{years}</span>
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .about {
+        padding-bottom: var(--space-3xl);
+    }
+
+    .heading {
+        margin-bottom: var(--space-xl);
+    }
+
+    .about-body {
+        --split-row-gap: var(--space-2xl);
+    }
+
+    .text {
+        max-width: 26.25rem; /* 420px */
+    }
+
+    .text :global(p + p) {
+        margin-top: 1lh;
+    }
+
+    .cv {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xl);
+
+        @media screen and (width >= 768px) {
+            gap: var(--space-m);
+        }
+    }
+
+    .cv-title {
+        margin-bottom: 1lh;
+
+        @media screen and (width >= 768px) {
+            margin-left: -2em;
+        }
+    }
+
+    .cv-items {
+        display: flex;
+        flex-direction: column;
+        gap: 1lh;
+    }
+
+    .role {
+        display: block;
+
+        @media screen and (width >= 768px) {
+            display: inline;
+        }
+    }
+
+    .years::before {
+        content: ' • ' / ', ';
+    }
+
+    .org::before {
+        @media screen and (width >= 768px) {
+            content: ' • ' / ', ';
+        }
+    }
+
+    @supports (animation-timeline: scroll()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .heading,
+            .about-body {
+                animation: fade-in-about linear both;
+                animation-timeline: view();
+                animation-range: entry 15svh entry 60svh;
+            }
+        }
+    }
+
+    @keyframes fade-in-about {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+</style>
